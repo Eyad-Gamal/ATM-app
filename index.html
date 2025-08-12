@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureBank ATM</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <div class="atm-container">
+        <div class="screen">
+            <div class="header">
+                <div class="bank-logo">🏦 SecureBank</div>
+                <div class="bank-name">Your Trusted Financial Partner</div>
+            </div>
+
+            <!-- Welcome Screen -->
+            <div id="welcome-screen" class="welcome-screen">
+                <div class="welcome-title">Welcome to SecureBank ATM</div>
+                <p style="margin-bottom: 20px; text-align: center; opacity: 0.9;">Please insert your card to continue</p>
+                <div style="text-align: center;">
+                    <button class="btn btn-primary" onclick="showLoginScreen()">Insert Card</button>
+                </div>
+            </div>
+
+            <!-- Login Screen -->
+            <div id="login-screen" class="login-screen hidden">
+                <div class="welcome-title">Enter Your PIN</div>
+                <div id="login-error" class="error-message hidden"></div>
+                <div class="input-group">
+                    <label>Card Number:</label>
+                    <input type="text" id="card-number" placeholder="1234-5678-9012-3456" readonly>
+                </div>
+                <div class="input-group">
+                    <label>PIN:</label>
+                    <input type="password" id="pin-input" placeholder="Enter 4-digit PIN" maxlength="4" readonly>
+                </div>
+                <div class="keypad">
+                    <div class="keypad-btn" onclick="addDigit('1')">1</div>
+                    <div class="keypad-btn" onclick="addDigit('2')">2</div>
+                    <div class="keypad-btn" onclick="addDigit('3')">3</div>
+                    <div class="keypad-btn" onclick="addDigit('4')">4</div>
+                    <div class="keypad-btn" onclick="addDigit('5')">5</div>
+                    <div class="keypad-btn" onclick="addDigit('6')">6</div>
+                    <div class="keypad-btn" onclick="addDigit('7')">7</div>
+                    <div class="keypad-btn" onclick="addDigit('8')">8</div>
+                    <div class="keypad-btn" onclick="addDigit('9')">9</div>
+                    <div class="keypad-btn" onclick="clearPin()">Clear</div>
+                    <div class="keypad-btn" onclick="addDigit('0')">0</div>
+                    <div class="keypad-btn" onclick="submitPin()">Enter</div>
+                </div>
+                <div style="text-align: center; margin-top: 15px;">
+                    <button class="btn btn-secondary" onclick="cancelTransaction()">Cancel</button>
+                </div>
+            </div>
+
+            <!-- Main Menu -->
+            <div id="menu-screen" class="menu-screen hidden">
+                <div class="welcome-title">Select Transaction</div>
+                <div id="user-info" style="text-align: center; margin-bottom: 20px; color: #bdc3c7;"></div>
+                <div class="menu-buttons">
+                    <button class="btn btn-primary" onclick="showBalanceScreen()">Balance Inquiry</button>
+                    <button class="btn btn-success" onclick="showWithdrawScreen()">Withdraw Cash</button>
+                    <button class="btn btn-primary" onclick="showDepositScreen()">Deposit Cash</button>
+                    <button class="btn btn-primary" onclick="showTransferScreen()">Transfer Money</button>
+                    <button class="btn btn-primary" onclick="showHistoryScreen()">Transaction History</button>
+                    <button class="btn btn-danger" onclick="logout()">Exit</button>
+                </div>
+            </div>
+
+            <!-- Transaction Screens -->
+            <div id="transaction-screen" class="transaction-screen hidden">
+                <div id="transaction-content"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-secondary" onclick="showMenuScreen()">Back to Menu</button>
+                    <button class="btn btn-danger" onclick="logout()">Exit</button>
+                </div>
+            </div>
+
+            <!-- Receipt Screen -->
+            <div id="receipt-screen" class="receipt-screen hidden">
+                <div class="welcome-title">Transaction Receipt</div>
+                <div id="receipt-content"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn btn-primary" onclick="showMenuScreen()">New Transaction</button>
+                    <button class="btn btn-danger" onclick="logout()">Exit</button>
+                </div>
+            </div>
+
+            <!-- Loading Screen -->
+            <div id="loading-screen" class="loading hidden">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="master.js"></script>
+</body>
+</html>
